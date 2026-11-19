@@ -4,7 +4,6 @@
   const places = [
     ['King Abdullah Economic City', 'The wider city setting for a connected automotive ecosystem.', 'kaec.html', 'Discover Location'],
     ['King Salman Automotive Cluster', 'An automotive focus connecting the city to its manufacturing ecosystem.', 'king-salman-automotive-cluster.html', 'Discover the cluster'],
-    ['MASARAT Mobility Park™', 'The automotive and mobility destination that is home to TSH.', 'masarat-mobility-park.html', 'Discover the park'],
     ['TASARU Supplier Hub', 'Global expertise. Critical capabilities. A dedicated platform for automotive manufacturing in Saudi Arabia.', 'tasaru-supplier-hub.html', 'Discover the hub']
   ];
   const buttons = [...root.querySelectorAll('[data-place-select]')];

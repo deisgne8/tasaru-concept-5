@@ -1,0 +1,68 @@
+/* Full-color supplier marks, with a dedicated row to keep copy clear. */
+body.inner-page .supplier-capabilities-light .suite-scope-panel > div {
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: clamp(24px, 3vw, 40px);
+}
+
+body.inner-page .supplier-capabilities-light .suite-scope-panel > div > .scope-supplier-logo {
+  position: static;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  width: 240px;
+  max-width: 100%;
+  height: 126px;
+  margin: 0 0 8px;
+  object-fit: contain;
+  object-position: right center;
+  filter: none;
+  opacity: 1;
+}
+
+body.inner-page .supplier-capabilities-light .suite-scope-panel > div > h3 {
+  grid-row: 2;
+  padding-right: 0;
+}
+
+body.inner-page .supplier-capabilities-light .suite-scope-panel > div > p:not(.eyebrow) {
+  grid-row: 3;
+}
+
+body.inner-page .supplier-capabilities-light .suite-scope-panel > div > .button {
+  grid-row: 4;
+}
+
+/* Preserve the original landscape image slot regardless of source photo shape. */
+body.inner-page .supplier-capabilities-light .suite-scope-panel {
+  min-height: var(--supplier-panel-height, 0px);
+}
+
+body.inner-page .supplier-capabilities-light .suite-scope-panel > figure {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 420px;
+  aspect-ratio: 1680 / 936;
+}
+
+body.inner-page .supplier-capabilities-light .suite-scope-panel > figure > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+@media (max-width: 780px) {
+  body.inner-page .supplier-capabilities-light .suite-scope-panel > figure {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  body.inner-page .supplier-capabilities-light .suite-scope-panel > div > .scope-supplier-logo {
+    width: 200px;
+    height: 105px;
+  }
+}

@@ -1,3 +1,39 @@
+// Reserve the tallest natural panel at this width so changing tabs never resizes the card.
+(() => {
+  const root = document.querySelector('.supplier-capabilities-light');
+  if (!root) return;
+  const panels = [...root.querySelectorAll('[data-scope-panel]')];
+  let frame;
+  const equalize = () => {
+    frame = null;
+    const width = panels.find(panel => !panel.hidden)?.getBoundingClientRect().width;
+    if (!width) return;
+    const measurements = panels.map(panel => {
+      const clone = panel.cloneNode(true);
+      clone.hidden = false;
+      clone.setAttribute('aria-hidden', 'true');
+      clone.style.cssText = `position:fixed;left:-100000px;top:0;width:${width}px;height:auto;min-height:0;margin:0;visibility:hidden;pointer-events:none;`;
+      root.append(clone);
+      return clone;
+    });
+    const height = Math.ceil(Math.max(...measurements.map(panel => panel.getBoundingClientRect().height)));
+    measurements.forEach(panel => panel.remove());
+    root.style.setProperty('--supplier-panel-height', `${height}px`);
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(equalize);
+  };
+  let observedWidth;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === observedWidth) return;
+    observedWidth = entry.contentRect.width;
+    schedule();
+  }).observe(root);
+  window.addEventListener('resize', schedule);
+  document.fonts.ready.then(schedule);
+  schedule();
+})();
+
 document.querySelectorAll('[data-scope-select]').forEach(button => {
   button.addEventListener('click', () => {
     document.querySelectorAll('[data-scope-select]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
@@ -102,7 +138,7 @@ if (hierarchySource) {
     },
     'masarat-mobility-park.html': {
       label: 'MASARAT',
-      description: 'MASARAT Mobility Park™ is the wider mobility destination in which TASARU Supplier Hub is located.',
+      description: 'MASARAT Mobility Park is the wider mobility destination in which TASARU Supplier Hub is located.',
       image: 'assets/inner-polished/masarat-mobility-park-body.webp'
     },
     'tasaru-supplier-hub.html': {

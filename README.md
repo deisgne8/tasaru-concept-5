@@ -1,5 +1,9 @@
 # TASARU Supplier Hub landing page
 
+## CEER and Lucid supporting imagery — 16 November 2026
+
+Fifteen distinct official-library images appear once each in existing image areas across the homepage, Suppliers, About, King Salman Automotive Cluster, TASARU Supplier Hub, and three editorial articles. No extra photo blocks or captions are added; original layout and image-frame dimensions are preserved. They show seating, cabin materials, console components, exterior details, structural-body and chassis cutaways, and a subdued side silhouette in supporting sections. Homepage and Suppliers component images use separate source photos. These images provide automotive ecosystem context and do not identify which suppliers manufactured the pictured parts. `assets/oem/sources.json` records each original, crop and placement. Hero and location-map imagery is unchanged. Capability photos crop within consistent frames: homepage carousel cards share one size per breakpoint, and supplier tabs reserve the tallest content height at the current width without using photo proportions to size the cards.
+
 A responsive, dependency-free landing page built from the supplied TASARU brief.
 
 ## Preview

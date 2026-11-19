@@ -201,25 +201,11 @@ section[id], article[id] { scroll-margin-top: 112px; }
   .site-header.scrolled .menu-toggle > span:not(.sr-only) { width: 18px; }
 }
 
-/* Give each component card image its own dimensions. */
-#capabilities #component-0 { flex-basis: 50vw; height: 470px; }
-#capabilities #component-1 { flex-basis: 36vw; height: 470px; }
-#capabilities #component-2 { flex-basis: 40vw; height: 470px; }
-#capabilities #component-3 { flex-basis: 47vw; height: 470px; }
-#capabilities #component-4 { flex-basis: 43vw; height: 470px; }
-
+/* All capability cards share a frame; photos crop inside that frame. */
+#capabilities .vast-progress-card[id] { flex: 0 0 44vw; min-width: 0; height: 470px; }
 @media (max-width: 1100px) {
-  #capabilities #component-0 { flex-basis: 72vw; height: 460px; }
-  #capabilities #component-1 { flex-basis: 68vw; height: 460px; }
-  #capabilities #component-2 { flex-basis: 64vw; height: 460px; }
-  #capabilities #component-3 { flex-basis: 70vw; height: 460px; }
-  #capabilities #component-4 { flex-basis: 66vw; height: 460px; }
+  #capabilities .vast-progress-card[id] { flex-basis: 72vw; height: 460px; }
 }
-
 @media (max-width: 600px) {
-  #capabilities #component-0 { flex-basis: calc(100vw - var(--page) * 2); height: 480px; }
-  #capabilities #component-1 { flex-basis: calc(100vw - var(--page) * 2 - 10px); height: 480px; }
-  #capabilities #component-2 { flex-basis: calc(100vw - var(--page) * 2 - 20px); height: 480px; }
-  #capabilities #component-3 { flex-basis: calc(100vw - var(--page) * 2 - 30px); height: 480px; }
-  #capabilities #component-4 { flex-basis: calc(100vw - var(--page) * 2 - 40px); height: 480px; }
+  #capabilities .vast-progress-card[id] { flex-basis: calc(100vw - var(--page) * 2); height: 480px; }
 }

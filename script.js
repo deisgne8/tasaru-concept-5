@@ -427,13 +427,14 @@ const activateMap = (index, showName = true) => {
   const placeImages = ["city", "cluster", "masarat", "hub"];
   locationMapImage.src = showName ? `assets/location-user-map-${placeImages[index]}.svg?v=12` : "assets/location-user-map-transparent.svg?v=12";
   mapViewport.dataset.mapLevel = String(index);
-  mapButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-  if (mapCaption) mapCaption.textContent = mapButtons[index].textContent.trim();
+  mapButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.mapIndex) === index)));
+  const selectedButton = mapButtons.find(button => Number(button.dataset.mapIndex) === index);
+  if (mapCaption && selectedButton) mapCaption.textContent = selectedButton.textContent.trim();
 
 
   resetMapNavigation();
 };
-mapButtons.forEach((button, index) => button.addEventListener('click', () => activateMap(index)));
+mapButtons.forEach(button => button.addEventListener('click', () => activateMap(Number(button.dataset.mapIndex))));
 if (mapViewport) {
   mapViewport.addEventListener('dragstart', event => event.preventDefault());
   mapViewport.addEventListener('pointerdown', event => {
