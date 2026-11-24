@@ -1,0 +1,146 @@
+/* November 24 content and ecosystem updates. */
+#about[data-foundations-section] { position:relative; }
+#about .platform-foundation p { line-height:1.55; }
+.tsh-ecosystem { display:grid; grid-template-columns:.85fr 1.35fr; gap:clamp(40px,5vw,90px); padding:96px var(--page); color:#fff; background:#2d008e; }
+.tsh-ecosystem-intro { display:flex; flex-direction:column; align-items:flex-start; }
+.tsh-ecosystem .ecosystem-eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#05dcc0; margin:0 0 20px; }
+.tsh-ecosystem h2 { font-size:clamp(32px,3.2vw,50px); line-height:1.1; letter-spacing:-.025em; margin:0 0 28px; color:white; }
+.tsh-ecosystem h2 span { display:block; color:#04dbc0; }
+.tsh-ecosystem-intro > p:not(.ecosystem-eyebrow) { font-size:18px; line-height:1.65; margin:0; max-width:510px; color:#e5e1fa; }
+.tsh-ecosystem-intro .ecosystem-outcome { margin-top:auto!important; padding:24px 0 0 22px; border-left:2px solid #05dcc0; }
+.ecosystem-chain { display:grid; gap:40px; min-width:0; }
+.ecosystem-step { position:relative; display:grid; grid-template-columns:1fr 1.25fr; gap:24px; align-items:center; padding:28px; border:1px solid #05dcc0; border-radius:28px; min-width:0; }
+.ecosystem-step:not(:last-child)::after { content:""; position:absolute; left:35%; top:100%; height:41px; width:35px; border-right:1px solid #05dcc0; border-bottom:1px solid #05dcc0; border-bottom-right-radius:30px; }
+.ecosystem-brand { min-width:0; }
+.ecosystem-brand img { display:block; width:100%; max-height:65px; object-fit:contain; }
+.ecosystem-step > p { margin:0; font-size:18px; line-height:1.4; border-left:1px solid #ffffff50; padding-left:24px; }
+.ecosystem-step h3 { margin:0; color:#fff; font-size:24px; line-height:1.25; }
+.ecosystem-step h3 span { display:block; color:#05dcc0; }
+.ecosystem-step strong { color:#05dcc0; font-weight:500; }
+.ecosystem-suppliers { display:block; padding:28px 22px; }
+.ecosystem-supplier-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:24px; }
+.ecosystem-supplier { display:flex; flex-direction:column; align-items:center; text-decoration:none; padding:18px 8px; background:#fff; color:#001730; border-radius:12px; gap:20px; min-width:0; }
+.ecosystem-supplier:hover { transform:none; }
+.ecosystem-supplier:focus-visible { outline:3px solid #05dcc0; outline-offset:4px; }
+.ecosystem-supplier img { width:100%; height:64px; object-fit:contain; }
+.ecosystem-supplier span { font-size:12px; text-align:center; line-height:1.4; margin-top:auto; }
+.manufacturing-services { background:#f4f7f8; color:#001730; }
+.manufacturing-services > h2 { max-width:830px; margin:0 0 48px; font-size:clamp(30px,3.2vw,48px); line-height:1.12; }
+.manufacturing-services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+.manufacturing-services-grid article { border-top:2px solid #35009a; padding-top:24px; }
+.service-number { color:#008d80; display:block; font-size:14px; margin-bottom:36px; }
+.manufacturing-services-grid h3 { font-size:25px; line-height:1.2; margin:0 0 18px; }
+.manufacturing-services-grid p { font-size:16px; line-height:1.7; margin:0; color:#4b5d70; }
+@media(max-width:1050px) {
+ .tsh-ecosystem { grid-template-columns:1fr; padding:64px var(--page); gap:40px; }
+ .tsh-ecosystem-intro > p:not(.ecosystem-eyebrow) { max-width:750px; }
+ .tsh-ecosystem-intro .ecosystem-outcome { margin-top:24px!important; padding-top:0; }
+}
+@media(max-width:650px) {
+ .tsh-ecosystem { padding:48px 24px; }
+ .tsh-ecosystem h2 { font-size:34px; }
+ .tsh-ecosystem-intro > p:not(.ecosystem-eyebrow) { font-size:16px; }
+ .ecosystem-step { padding:24px 20px; grid-template-columns:1fr; gap:20px; border-radius:22px; }
+ .ecosystem-brand img { max-width:245px; height:55px; object-position:left; }
+ .ecosystem-step > p { padding:16px 0 0; border-left:0; border-top:1px solid #ffffff40; font-size:17px; }
+ .ecosystem-supplier-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ .ecosystem-supplier:last-child { grid-column:1/-1; max-width:50%; width:100%; justify-self:center; }
+ .ecosystem-supplier { padding:20px 12px; }
+ .manufacturing-services-grid { grid-template-columns:1fr; }
+ .service-number { margin-bottom:16px; }
+}
+
+
+/* Match the supplied ecosystem artwork: open purple panel, white logos,
+   blue capability icons and a continuous divider above the labels. */
+.ecosystem-suppliers { padding:28px 26px 20px; }
+.ecosystem-suppliers h3 { display:table; padding-bottom:10px; border-bottom:1px solid white; font-weight:400; line-height:1.22; }
+.ecosystem-suppliers h3 strong { color:#fff; font-weight:700; }
+.ecosystem-supplier-grid { gap:12px; margin-top:12px; }
+.ecosystem-supplier { padding:0; background:transparent; border-radius:0; gap:0; color:#087bff; }
+.ecosystem-supplier .ecosystem-supplier-logo { width:100%; height:65px; max-height:none; object-fit:contain; }
+.ecosystem-supplier .ecosystem-capability-icon { width:100%; height:88px; max-height:none; object-fit:contain; margin:12px 0; }
+.ecosystem-supplier span { width:calc(100% + 12px); border-top:1px solid #fff; padding-top:14px; margin-top:0; color:#168aff; font-size:13px; font-weight:600; }
+.ecosystem-supplier:last-child span { width:100%; align-self:flex-start; }
+.ecosystem-oem { grid-template-columns:1fr 1.15fr; }
+.ecosystem-oem-brand { display:flex; align-items:center; justify-content:space-between; gap:18px; min-width:0; }
+.ecosystem-oem-brand img { width:86px; height:72px; object-fit:contain; }
+.ecosystem-oem h3 { font-size:30px; }
+@media(max-width:650px) {
+ .ecosystem-suppliers { padding:24px 18px; }
+ .ecosystem-supplier-grid { gap:24px 16px; }
+ .ecosystem-supplier { padding:0; }
+ .ecosystem-supplier span { width:100%; font-size:13px; }
+ .ecosystem-supplier:last-child { max-width:65%; }
+ .ecosystem-oem { grid-template-columns:1fr; }
+ .ecosystem-oem-brand img { width:90px; }
+ .ecosystem-supplier .ecosystem-supplier-logo { height:58px; }
+ .ecosystem-supplier .ecosystem-capability-icon { height:76px; }
+}
+
+/* One consistent weight for decorative outlines and connecting paths. */
+.about-page { --brand-outline-width: 1.5px; }
+.about-page .ceo-portrait::after { border-width: var(--brand-outline-width); }
+.about-page .ecosystem-step { border-width: var(--brand-outline-width); }
+.about-page .ecosystem-step:not(:last-child)::after { border-right-width: var(--brand-outline-width); border-bottom-width: var(--brand-outline-width); }
+
+.about-page .ceo-brand-line path, .about-page .ceo-line-complete .ceo-brand-line path { stroke-width: var(--brand-outline-width); }
+.about-page .ceo-line-ready:not(.ceo-line-complete) .ceo-brand-line path { stroke-width: var(--ceo-line-stroke, 1.5px); }
+
+.about-page .ecosystem-suppliers h3 { border-bottom-width:var(--brand-outline-width); }
+.about-page .ecosystem-supplier span { border-top-width:var(--brand-outline-width); }
+.about-page .ecosystem-step > p { border-left-width:var(--brand-outline-width); }
+@media(max-width:650px) { .about-page .ecosystem-step > p { border-left-width:0; border-top-width:var(--brand-outline-width); } }
+
+.ecosystem-suppliers h3 { white-space:nowrap; font-size:clamp(18px, 5.4vw, 24px); }
+
+/* Scroll-triggered sequence; content stays visible without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+ .ecosystem-motion-ready .tsh-ecosystem-intro,
+ .ecosystem-motion-ready .ecosystem-step {
+   opacity:0; translate:0 22px; transition:none;
+ }
+ .ecosystem-motion-ready .tsh-ecosystem-intro.ecosystem-entered,
+ .ecosystem-motion-ready .ecosystem-step.ecosystem-entered {
+   transition:opacity 700ms ease var(--ecosystem-delay), translate 700ms cubic-bezier(.22,1,.36,1) var(--ecosystem-delay);
+ }
+ .ecosystem-motion-ready .ecosystem-entered { opacity:1; translate:0 0; }
+ .ecosystem-motion-ready .ecosystem-supplier {
+   opacity:0;
+   transition:opacity 500ms ease calc(var(--ecosystem-delay) + 220ms + var(--supplier-delay));
+ }
+ .ecosystem-motion-ready .ecosystem-entered .ecosystem-supplier { opacity:1; }
+}
+
+/* Connect outlines with a single continuous curve, measured from border centres. */
+.ecosystem-chain { position:relative; }
+.ecosystem-chain.has-connectors .ecosystem-step::after { display:none; }
+.ecosystem-connectors { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.ecosystem-connectors path { fill:none; stroke:#05dcc0; stroke-width:var(--brand-outline-width); stroke-linecap:butt; vector-effect:non-scaling-stroke; }
+@media(prefers-reduced-motion:no-preference) {
+ .ecosystem-motion-ready .ecosystem-step { translate:none; }
+ .ecosystem-motion-ready .ecosystem-connectors path {
+   stroke-dasharray:var(--connector-length) var(--connector-length);
+   stroke-dashoffset:var(--connector-length);
+ }
+ .ecosystem-motion-ready .ecosystem-connectors .connector-entered {
+   animation:ecosystem-line-draw 3s cubic-bezier(.45,0,.25,1) var(--ecosystem-delay) forwards;
+ }
+ .ecosystem-motion-ready .ecosystem-connectors .connector-complete {
+   animation:none; stroke-dasharray:none; stroke-dashoffset:0;
+ }
+}
+
+/* Extend the two logo dividers to the full logo height. */
+@media(min-width:651px) {
+ .ecosystem-step:nth-child(-n+2) > p { min-height:65px; display:flex; align-items:center; }
+}
+
+@keyframes ecosystem-line-draw { to { stroke-dashoffset:0; } }
+
+/* One shared rule across the supplier row, independent of the links. */
+@media(min-width:651px) {
+ .ecosystem-supplier-grid { position:relative; }
+ .ecosystem-supplier-grid::before { content:""; position:absolute; left:0; right:0; top:177px; border-top:var(--brand-outline-width) solid #fff; pointer-events:none; }
+ .about-page .ecosystem-supplier span { border-top:0; width:100%; padding-top:15px; }
+}

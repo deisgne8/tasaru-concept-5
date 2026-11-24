@@ -143,7 +143,7 @@ if (hierarchySource) {
     },
     'tasaru-supplier-hub.html': {
       label: 'Supplier hub',
-      description: 'TASARU Supplier Hub brings global Tier-1 expertise and critical automotive manufacturing capabilities together.',
+      description: 'TASARU Supplier Hub brings global expertise and critical automotive manufacturing capabilities together.',
       image: 'assets/inner-polished/tasaru-supplier-hub-body.webp'
     }
   };

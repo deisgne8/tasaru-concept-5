@@ -379,9 +379,9 @@ const mapDescriptions = [
   'Explore the region, then move closer to the Hub.',
   'The automotive manufacturing cluster within King Abdullah Economic City.',
   'Masarat Mobility Park, home to TASARU Supplier Hub.',
-  'Five Tier-1 supplier plots within Masarat Mobility Park.'
+  'Five supplier plots within Masarat Mobility Park.'
 ];
-let selectedMapIndex = 0;
+let selectedMapIndex = 3;
 const mapNavigation = { zoom: 1, panX: 0, panY: 0 };
 let mapDrag = null;
 const positionLocationMap = () => {
@@ -392,7 +392,7 @@ const positionLocationMap = () => {
   const imageWidth = Math.min(width, height * imageAspect);
   const imageHeight = imageWidth / imageAspect;
   const siteScale = Math.min(width / (imageWidth * .075), height / (imageHeight * .165)) * .92;
-  const views = [{scale:1.18,x:.49,y:.53},{scale:2.3,x:.35,y:.43},{scale:siteScale * .68,x:.299,y:.501},{scale:siteScale * 1.8,x:.285,y:.466}];
+  const views = [{scale:1.18,x:.49,y:.53},{scale:2.3,x:.35,y:.43},{scale:siteScale * .68,x:.299,y:.501},{scale:siteScale,x:.299,y:.501}];
   const view = views[selectedMapIndex];
   const scale = view.scale * mapNavigation.zoom;
   const baseX = width / 2 - ((width-imageWidth)/2+imageWidth*view.x)*scale;
@@ -479,7 +479,7 @@ if (mapViewport) {
   });
   new ResizeObserver(positionLocationMap).observe(mapViewport);
   locationMapImage.addEventListener('load', positionLocationMap);
-  activateMap(0, false);
+  activateMap(3);
 }
 
 const platformDiagram = document.querySelector('.platform-diagram');
