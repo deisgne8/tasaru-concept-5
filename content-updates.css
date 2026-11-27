@@ -8,6 +8,10 @@
 .tsh-ecosystem h2 span { display:block; color:#04dbc0; }
 .tsh-ecosystem-intro > p:not(.ecosystem-eyebrow) { font-size:18px; line-height:1.65; margin:0; max-width:510px; color:#e5e1fa; }
 .tsh-ecosystem-intro .ecosystem-outcome { margin-top:auto!important; padding:24px 0 0 22px; border-left:2px solid #05dcc0; }
+.tsh-ecosystem-intro > p.ecosystem-outcome { color:#05dcc0; }
+@media(min-width:1051px) {
+ .tsh-ecosystem-intro > p.ecosystem-outcome { margin-bottom:24px; }
+}
 .ecosystem-chain { display:grid; gap:40px; min-width:0; }
 .ecosystem-step { position:relative; display:grid; grid-template-columns:1fr 1.25fr; gap:24px; align-items:center; padding:28px; border:1px solid #05dcc0; border-radius:28px; min-width:0; }
 .ecosystem-step:not(:last-child)::after { content:""; position:absolute; left:35%; top:100%; height:41px; width:35px; border-right:1px solid #05dcc0; border-bottom:1px solid #05dcc0; border-bottom-right-radius:30px; }

@@ -1,6 +1,29 @@
 (() => {
   const section = document.querySelector('#tsh-ecosystem');
   if (!section || !('IntersectionObserver' in window)) return;
+  const diagram = section.querySelector('.ecosystem-diagram');
+  if (diagram) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
+    const row = diagram.querySelector('.ecosystem-circle-row');
+    row.querySelectorAll('.ecosystem-circle').forEach((card, index) => {
+      card.style.setProperty('--card-delay', `${index * 300}ms`);
+    });
+    const revealObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      row.classList.add('cards-revealed');
+      revealObserver.disconnect();
+    }, { threshold: .25 });
+    const finish = () => {
+      revealObserver.disconnect();
+      row.classList.remove('cards-reveal-ready');
+    };
+    row.classList.add('cards-reveal-ready');
+    revealObserver.observe(row);
+    row.addEventListener('focusin', finish, { once: true });
+    reducedMotion.addEventListener('change', event => { if (event.matches) finish(); });
+    return;
+  }
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const items = [...section.querySelectorAll('.tsh-ecosystem-intro, .ecosystem-step')];
   const chain = section.querySelector('.ecosystem-chain');
