@@ -1,10 +1,9 @@
-/* Supplier flow, matching the client reference without its gradient patch. */
+/* Supplier flow with capability icons and plain green card borders. */
 .ecosystem-diagram-scroll { min-width: 0; width: 100%; overflow-x: auto; padding: 16px 12px; scrollbar-width: thin; scrollbar-color: #05dcc0 #2d008e; }
 .ecosystem-diagram { position: relative; container-type: inline-size; width: 100%; min-width: 620px; max-width: 860px; aspect-ratio: 660 / 540; margin-inline: auto; }
 .ecosystem-diagram-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .ecosystem-diagram-arrows .flow-teal { fill: none; stroke: #05dcc0; stroke-width: 1.2; }
-.ecosystem-diagram-arrows .flow-white { fill: none; stroke: #d6e3ed; stroke-width: 1.2; }
-.ecosystem-diagram-node { position: absolute; left: 30.303%; width: 39.394%; height: 14.074%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2cqw; padding: 1.5cqw; border: 1.25px solid rgba(5, 220, 192, .5); border-radius: 1.8cqw; text-align: center; }
+.ecosystem-diagram-node { position: absolute; left: 30.303%; width: 39.394%; height: 14.074%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2cqw; padding: 1.5cqw; border: 1px solid #05dcc0; border-radius: 1.8cqw; text-align: center; }
 .ecosystem-diagram-node img { display: block; width: 88%; height: 5.2cqw; object-fit: contain; }
 .ecosystem-diagram-node p { margin: 0; font-size: 1.67cqw; font-weight: 400; line-height: 1.4; color: #fff; }
 .ecosystem-diagram-sponsor { top: 1.4815%; }
@@ -13,8 +12,9 @@
 .ecosystem-diagram-suppliers { position: absolute; inset: 0; pointer-events: none; }
 .ecosystem-diagram-suppliers h3 { position: absolute; top: 37.778%; left: 0; width: 100%; margin: 0; color: #fff; font-size: 3.636cqw; font-weight: 700; line-height: 1.2; text-align: center; }
 .ecosystem-circle-row { position: absolute; top: 46.667%; left: 3.484848%; width: 93.030303%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3.939394cqw; }
-.ecosystem-circle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5cqw; min-width: 0; width: 100%; aspect-ratio: 1; padding: 1.1cqw; border: 1.25px solid rgba(5, 220, 192, .5); border-radius: 1.8cqw; background: #2d008e; color: #fff; text-decoration: none; pointer-events: auto; }
-.ecosystem-circle img { display: block; width: 100%; height: 4.5cqw; object-fit: contain; }
+.ecosystem-circle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75cqw; min-width: 0; width: 100%; aspect-ratio: 1; padding: 1.1cqw; border: 1px solid #05dcc0; border-radius: 1.8cqw; background: #2d008e; color: #fff; text-decoration: none; pointer-events: auto; }
+.ecosystem-circle img { display: block; width: 100%; height: 3.4cqw; object-fit: contain; }
+.ecosystem-circle .ecosystem-capability-icon { width: 62%; height: 4.4cqw; }
 .ecosystem-circle span { color: #fff; font-size: 1.515cqw; font-weight: 400; line-height: 1.4; text-align: center; white-space: nowrap; }
 .ecosystem-circle:hover { border-color: #fff; }
 .ecosystem-circle:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
@@ -24,23 +24,20 @@
 .ecosystem-diagram-oem h3 span, .ecosystem-diagram-oem strong { color: #05dcc0; font-weight: inherit; }
 .ecosystem-diagram-node, .ecosystem-circle {
   isolation: isolate;
-  background-image: radial-gradient(ellipse at top right, rgba(45, 220, 192, .65) 0%, rgba(45, 136, 255, .24) 28%, rgba(45, 136, 255, 0) 64%);
+  background: #2d008e;
 }
-/* Blend the existing purple-backed logo assets into each card's corner glow. */
+/* Blend the purple-backed artwork into the plain card backgrounds. */
 .ecosystem-diagram-node img, .ecosystem-circle img { mix-blend-mode: lighten; }
 @media (max-width: 1050px) {
   .ecosystem-diagram-scroll { justify-self: center; }
 }
 
-/* Keep each supplier logo, capability icon and label inside its card. */
-.ecosystem-circle { gap:.65cqw; }
-.ecosystem-circle > img:not(.ecosystem-card-icon) { height:3.5cqw; }
-.ecosystem-circle > .ecosystem-card-icon { width:82%; height:4.5cqw; }
-
-@media(prefers-reduced-motion:no-preference) {
- .cards-reveal-ready .ecosystem-circle { opacity:0; transform:translateY(12px); }
- .cards-reveal-ready.cards-revealed .ecosystem-circle {
-  opacity:1; transform:translateY(0);
-  transition:opacity 550ms ease var(--card-delay), transform 550ms ease var(--card-delay);
- }
+/* Reveal suppliers once, from left to right, when the row enters view. */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-reveal-ready .ecosystem-circle { opacity: 0; transform: translateY(12px); }
+  .cards-reveal-ready.cards-revealed .ecosystem-circle {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 550ms ease var(--card-delay), transform 550ms ease var(--card-delay);
+  }
 }

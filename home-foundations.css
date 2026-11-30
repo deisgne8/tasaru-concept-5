@@ -1,0 +1,129 @@
+/* The overlapping foundations design previously used on the About page. */
+.home-foundations.section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 104px);
+  min-height: 620px;
+  padding-block: 76px;
+  color: #fff;
+  background: linear-gradient(125deg, #061a32 0%, #101d42 58%, #26116a 100%);
+}
+
+.home-foundations > .anchor-target { position: absolute; top: 0; left: 0; }
+.home-foundations-copy { max-width: 700px; }
+.home-foundations.section h2 {
+  max-width: 580px;
+  margin: 0 0 30px;
+  font-size: clamp(34px, 3.5vw, 58px);
+  line-height: 1.12;
+}
+.home-foundations-copy > p {
+  max-width: 550px;
+  margin: 0 0 18px;
+  color: #e5ebf5;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.home-foundations-copy > p:last-child { margin-bottom: 0; }
+.home-foundations-copy > .eyebrow {
+  margin: 0 0 18px;
+  color: #00cdb5;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .08em;
+}
+.home-foundations .home-foundations-cta {
+  min-height: 48px;
+  margin-top: 10px;
+  padding: 0 24px;
+  border: 1px solid #00cdb5;
+  border-radius: 999px;
+  color: #fff;
+  background: transparent;
+}
+.home-foundations .home-foundations-cta:hover {
+  color: #001730;
+  background: #00cdb5;
+}
+
+.home-foundations-diagram {
+  position: relative;
+  container-type: inline-size;
+  justify-self: center;
+  width: min(100%, 590px);
+  aspect-ratio: 1.08;
+  isolation: isolate;
+}
+.foundation-circle {
+  position: absolute;
+  top: 69%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 62%;
+  height: 65%;
+  padding: 36px 12%;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 50%;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+.foundation-circle-land {
+  top: 30%;
+  left: 50%;
+  padding: 18px 12% 80px;
+  background: radial-gradient(circle, #102442 0 52%, rgba(33, 129, 255, .66) 53% 100%);
+}
+.foundation-circle-estate {
+  left: 26%;
+  background: radial-gradient(circle, #102442 0 52%, rgba(0, 213, 195, .64) 53% 100%);
+}
+.foundation-circle-equipment {
+  left: 74%;
+  background: radial-gradient(circle, #102442 0 52%, rgba(144, 92, 230, .66) 53% 100%);
+}
+.foundation-circle > img {
+  flex-shrink: 0;
+  width: clamp(28px, 7.8cqw, 46px);
+  height: clamp(28px, 7.8cqw, 46px);
+  object-fit: contain;
+}
+.foundation-circle > h3 {
+  margin: 0;
+  color: #eef4ff;
+  font-size: clamp(14px, 3.05cqw, 18px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.foundation-circle-land > h3 { color: #81baff; }
+.foundation-circle-estate > h3 { color: #45e4d7; }
+.foundation-circle-equipment > h3 { color: #c6a7ff; }
+.foundation-circle > p {
+  margin: 0;
+  color: #dce6f4;
+  font-size: clamp(12px, 2.8cqw, 16px);
+  line-height: 1.4;
+}
+
+@media (max-width: 1000px) {
+  .home-foundations.section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    min-height: 0;
+    padding-block: 64px;
+  }
+  .home-foundations-copy { width: min(100%, 700px); margin-inline: auto; }
+}
+@media (max-width: 600px) {
+  .home-foundations.section { gap: 36px; padding-block: 56px; }
+  .home-foundations.section h2 { font-size: clamp(32px, 8.5vw, 42px); }
+  .home-foundations-diagram { width: min(100%, 380px); }
+  .foundation-circle { gap: 4px; padding: 20px 10%; }
+  .foundation-circle-land { padding: 10px 10% 48px; }
+}

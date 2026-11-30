@@ -3,25 +3,32 @@
   if (!section || !('IntersectionObserver' in window)) return;
   const diagram = section.querySelector('.ecosystem-diagram');
   if (diagram) {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedMotion.matches) return;
-    const row = diagram.querySelector('.ecosystem-circle-row');
-    row.querySelectorAll('.ecosystem-circle').forEach((card, index) => {
-      card.style.setProperty('--card-delay', `${index * 300}ms`);
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const supplierRow = diagram.querySelector('.ecosystem-circle-row');
+    if (!supplierRow || preference.matches) return;
+
+    const suppliers = [...supplierRow.querySelectorAll('.ecosystem-circle')];
+    suppliers.forEach((supplier, index) => {
+      supplier.style.setProperty('--card-delay', `${index * 300}ms`);
     });
-    const revealObserver = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      row.classList.add('cards-revealed');
-      revealObserver.disconnect();
+
+    const supplierObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        supplierRow.classList.add('cards-revealed');
+        supplierObserver.disconnect();
+      }
     }, { threshold: .25 });
-    const finish = () => {
-      revealObserver.disconnect();
-      row.classList.remove('cards-reveal-ready');
+
+    const finishReveal = () => {
+      supplierObserver.disconnect();
+      supplierRow.classList.remove('cards-reveal-ready');
     };
-    row.classList.add('cards-reveal-ready');
-    revealObserver.observe(row);
-    row.addEventListener('focusin', finish, { once: true });
-    reducedMotion.addEventListener('change', event => { if (event.matches) finish(); });
+    supplierRow.classList.add('cards-reveal-ready');
+    supplierObserver.observe(supplierRow);
+    supplierRow.addEventListener('focusin', finishReveal, { once: true });
+    preference.addEventListener('change', event => {
+      if (event.matches) finishReveal();
+    });
     return;
   }
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
