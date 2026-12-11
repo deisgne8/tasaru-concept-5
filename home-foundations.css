@@ -97,7 +97,7 @@
 .foundation-circle > h3 {
   margin: 0;
   color: #eef4ff;
-  font-size: clamp(14px, 3.05cqw, 18px);
+  font-size: clamp(16px, 3.7cqw, 22px);
   font-weight: 700;
   line-height: 1.2;
 }
