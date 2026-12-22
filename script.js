@@ -379,7 +379,7 @@ const mapDescriptions = [
   'Explore the region, then move closer to the Hub.',
   'The automotive manufacturing cluster within King Abdullah Economic City.',
   'Masarat Mobility Park, home to TASARU Supplier Hub.',
-  'Five supplier plots within Masarat Mobility Park.'
+  'Supplier plots within Masarat Mobility Park.'
 ];
 let selectedMapIndex = 3;
 const mapNavigation = { zoom: 1, panX: 0, panY: 0 };
